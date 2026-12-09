@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case r = 1 remains in scope. A graph with fewer than r+3 vertices satisfies the clique exclusion by cardinality.",
+      "clause": "graph-domain",
+      "conclusion": "Each implication must hold on every graph and mark in this domain that also meets its stability and graph premises.",
+      "definitions": "Fintype lists the vertices, SimpleGraph encodes symmetric loopless adjacency, and a Finset on the vertex type specifies a subset.",
+      "dependencies": "The finite simple undirected graph convention is set in §2 on p. 3. The positive integer and clique exclusion come from Theorem 4.8 on p. 8.",
+      "hypotheses": "The explicit bound 1 ≤ r and exclusion of cliques on r+3 vertices carry over the setting of Theorem 4.8.",
+      "nonvacuity": "The four-cycle at r = 2 and the edgeless pair at r = 1 are simple finite graphs and satisfy their respective clique exclusions.",
+      "quantifiers": "Each necessity ranges independently over every positive integer r, finite vertex type, simple graph, and finite vertex subset B.",
+      "scope_and_credit": "Faal's first question in §7 is read in the graph domain of Theorem 4.8. Every abstract finite graph has a representative at the frozen Lean universe.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty clique contributes one. For an empty B every y exponent is zero, including when y is zero.",
+      "clause": "clique-sum",
+      "conclusion": "The Lean evaluation gives the complex value of the literal real-coefficient polynomial in Definition 2.1.",
+      "definitions": "The powerset lists all subsets of the vertex set and IsClique filters it to pairwise adjacent subsets. The exponents count the clique and its intersection with B.",
+      "dependencies": "Definition 2.1 gives the product weight and Remark 2.2 states the empty-mark specialization. The Lean definition uses Mathlib finite sets and complex powers.",
+      "hypotheses": "The vertex set is finite, and B is any subset on that vertex type, so every term and the full sum are finite.",
+      "nonvacuity": "At x = 0 only the empty clique contributes, so the polynomial evaluates to one for every y and is nonzero.",
+      "quantifiers": "At each graph, chosen mark, and complex input pair the sum ranges over every clique in the finite vertex set exactly once.",
+      "scope_and_credit": "The polynomial is Faal's unweighted bivariate clique sum. Section 6 and Open Problem 3 consider separate vertex weightings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real axis is outside the tested domain. An unmarked polynomial with a negative real root can therefore be stable.",
+      "clause": "real-stability",
+      "conclusion": "The half-plane condition excludes every simultaneous-upper-half-plane zero of the bivariate evaluation and is the stability premise of each implication.",
+      "definitions": "A nonzero evaluation expresses nonidentity to zero for this polynomial over the infinite field ℂ. The monomials in the clique sum have real coefficients.",
+      "dependencies": "Faal defines bivariate real stability in Definition 2.4 on p. 4. Upstream realStable_C_B_iff supplies the exact analytic checks for the two witnesses.",
+      "hypotheses": "The two imaginary parts are strictly positive, as in Definition 2.4. Stability is assessed for the mark specified in the outer graph quantifier.",
+      "nonvacuity": "For the two counterexamples the evaluations are (1+2x)^2 and 1+2x. Each equals one at x = 0 and its only root is real.",
+      "quantifiers": "The first conjunct quantifies existentially over complex inputs and the second ranges over every pair in the product of open upper half-planes.",
+      "scope_and_credit": "The source asks about literal bivariate stability. The fixed TrureTuring theorem additionally classifies possible marks, and the target asks the two graph implications.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 1 the only permitted deletion is empty. For |V| ≤ r the frozen definition is false by its explicit order convention.",
+      "clause": "vertex-connectivity",
+      "conclusion": "Under the stated order and deletion requirements every relevant surviving graph is connected, as expressed by Mathlib's Connected predicate.",
+      "definitions": "The surviving vertices form a set complement. The induced graph keeps precisely the original edges between surviving vertices.",
+      "dependencies": "The deletion test comes from Definition 4.2 on p. 7. The strict order convention is explicit in the frozen manuscript and the pinned RConnected definition.",
+      "hypotheses": "The frozen statement adopts the usual order condition |V| > r along with the deletion condition written in Faal's Definition 4.2.",
+      "nonvacuity": "Deleting zero or one vertex from C4 leaves a connected graph. The two isolated vertices already fail connectedness with the empty deletion.",
+      "quantifiers": "The predicate tests every deleted vertex subset S whose cardinality is strictly below the given positive r, including the empty set.",
+      "scope_and_credit": "Faal's Definition 4.2 states the deletion test. Both counterexamples satisfy the adopted order convention, and their connectivity outcomes follow directly from the deletion test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Triangles impose no chord requirement. Graphs with no cycles of length at least four, including the edgeless pair, are chordal.",
+      "clause": "chordality",
+      "conclusion": "Every cycle of length at least four has a chord exactly when the graph has no induced cycle of length at least four.",
+      "definitions": "A chord is an adjacency between two nonconsecutive cycle vertices. Ordered positions omit the repeated endpoint, and the explicit wraparound exclusion removes the closing edge.",
+      "dependencies": "The induced-cycle characterization is Definition 4.3 on p. 7. The Lean test uses Mathlib cycle walks, vertex positions and adjacency.",
+      "hypotheses": "IsCycle supplies the simple cycle condition, and the lower bound of four restricts the test to cycles that could violate Definition 4.3.",
+      "nonvacuity": "The four-cycle has just two possible nonconsecutive pairs, both absent from its edge set. The edgeless graph has no positive-length cycles.",
+      "quantifiers": "For every base vertex and closed walk which is a cycle of length at least four, the predicate requires a pair of positions witnessing a chord.",
+      "scope_and_credit": "The chordality predicate is shared by the first question and the separate unstable nonchordal existence question, both posed by Hossein Teimoori Faal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty mark is admitted by Remark 2.2. Distinct values r = 2 and r = 1 may witness failures because each branch ranges over all positive r.",
+      "clause": "two-necessities",
+      "conclusion": "The first branch would infer chordality from connectivity and stability. The second would infer connectivity from chordality and stability. A refutation of the disjunction must defeat both.",
+      "definitions": "Both sides use the same clique polynomial, stability, vertex deletion and cycle predicates defined earlier in the frozen file.",
+      "dependencies": "Theorem 4.8 identifies the two conditions. The pinned FaalStability.claim and result state and refute exactly this disjunction. The source's sufficiency assertion is independent of the refutation.",
+      "hypotheses": "Each branch assumes r ≥ 1, clique exclusion, stability and the other graph condition. The latter premise tests one condition while retaining its companion from Theorem 4.8.",
+      "nonvacuity": "With the empty mark, C4 refutes the first implication and the edgeless pair refutes the second. Both satisfy their respective positive r, clique, stability and companion graph premises.",
+      "quantifiers": "The disjunction is outside both universal quantifiers. Each proposed necessity independently ranges over all admissible triples with stability at the specified B.",
+      "scope_and_credit": "Faal posed Open Problem 1, first sentence, on p. 18. The deposited reading tests the two necessities with one condition held at a time, so each counterexample also defeats the corresponding unconditional necessity at a specified mark. The second sentence asks separately for an unstable nonchordal graph.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6dd60ecc9cf0b751c1d6c40dbfebd2a6c4af060053076c63f68cdb0cf8d10e8f",
+  "repository": "lean4human/L4H-20261209-074437-1F54-FaalCliqueRealStabilityNecessity",
+  "reviewer_operation": "site-review-FULGqdJWlvJe_HcPQrw1sP1O6YxX0YStUPCwsiTgdJI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the full 19-page arXiv:2602.24151v1 text with the frozen manuscript and target. The first sentence of §7 Open Problem 1 points back to the two graph conditions of Theorem 4.8. For the deposited reading, each implication assumes the companion graph condition and tests the other on every finite clique-free graph and specified mark with positive r and real stability. The outer disjunction asks whether either necessity holds universally. Definitions 2.1 and 2.4 fix the literal clique sum and stability, and Definitions 4.2 and 4.3 give the deletion and induced-cycle tests. The deposit states the usual |V| > r convention that is implicit in many usages of vertex connectivity and is additional to the literal deletion wording in Definition 4.2. Both witnesses have more than r vertices, and their connectivity outcomes can be read from the deletion test itself. Keeping the companion graph condition in each antecedent makes each counterexample sufficient to refute the corresponding necessity even without that condition. The unstable nonchordal existence question begins in the second sentence and has its own source locator.",
+  "source_digest": "ae7bc8986a06a810e3cb52b26ca11f00ff19cc35cbf06989ff253b86499455e3",
+  "target_id": "proposition"
+}
