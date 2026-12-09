@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-074437-1F54-FaalCliqueRealStabilityNecessity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider all triples $(r,G,B)$ satisfying the assumptions below and for which $C_B(G;x,y)$ is real-stable. Does either of the following implications hold for every such triple?\n\n1. If $G$ is $r$-connected, then $G$ is chordal.\n2. If $G$ is chordal, then $G$ is $r$-connected.",
+          "title": "Are vertex connectivity or chordality necessary for real stability? (Faal’s Open Problem 1)",
+          "value": "The two implications test how much graph structure real stability can force when the clique exclusion and one of the two graph conditions are imposed."
+        },
+        "zh": {
+          "statement": "考虑满足下列假设且 $C_B(G;x,y)$ 实稳定的所有三元组 $(r,G,B)$。下列两条蕴含中，是否至少有一条对每个这样的三元组都成立？\n\n1. 若 $G$ 是 $r$-连通的，则 $G$ 是弦图。\n2. 若 $G$ 是弦图，则 $G$ 是 $r$-连通的。",
+          "title": "顶点连通性或弦性是实稳定的必要条件吗？（Faal 开放问题 1）",
+          "value": "这两条蕴含检验在禁止指定大小的团并保留一项图结构条件时，实稳定性能否推出另一项条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hossein Teimoori Faal"
+        ],
+        "locator": "Section 7, Open Problem 1, first sentence, printed and PDF page 18, arXiv:2602.24151v1.",
+        "path": "README.md",
+        "prior_credit": "Hossein Teimoori Faal posed the question in 2026. TrureTuring's FaalStability.result refutes both universal implications. With the empty mark, the four-cycle at r = 2 witnesses failure of chordality and the edgeless two-vertex graph at r = 1 witnesses failure of vertex connectivity.",
+        "revision": "4bfc14f2f4008d0766e0fe20dc14ec8a5b69e8f6",
+        "sha256": "ae7bc8986a06a810e3cb52b26ca11f00ff19cc35cbf06989ff253b86499455e3"
+      },
+      "state": "preparing",
+      "target_digest": "d0e0df13dc33b4bca59ed50e9558343a7c58601422171f528607705a45ce51c8"
+    }
+  }
 }
