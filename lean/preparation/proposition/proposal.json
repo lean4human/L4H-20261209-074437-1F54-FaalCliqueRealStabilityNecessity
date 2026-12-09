@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r\\ge 1$ be an integer and $G$ a finite simple undirected graph containing no clique of size $r+3$.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (r : ℕ) (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (B : Finset V),\n    1 ≤ r → G.CliqueFree (r + 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_B(G;x,y)=\\sum_{\\substack{K\\subseteq V(G)\\\\ K\\text{ a clique}}} x^{|K|}y^{|K\\cap B|}.",
+      "id": "clique-sum",
+      "lean_fragment": "∑ K ∈ (Finset.univ : Finset V).powerset.filter (fun (K : Finset V) => G.IsClique (K : Set V)),\n    x ^ K.card * y ^ (K ∩ B).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has no zero at any $(x,y)\\in\\mathbb{C}^2$ with $\\operatorname{Im}x>0$ and $\\operatorname{Im}y>0$.",
+      "id": "real-stability",
+      "lean_fragment": "(∃ x y, f x y ≠ 0) ∧ ∀ x y, 0 < x.im → 0 < y.im → f x y ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is $r$-connected if it has more than $r$ vertices and deleting any set of fewer than $r$ vertices leaves a connected graph.",
+      "id": "vertex-connectivity",
+      "lean_fragment": "r < Fintype.card V ∧ ∀ S : Finset V, S.card < r →\n    (G.induce {v | v ∉ S}).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is chordal if every cycle of length at least four has a chord.",
+      "id": "chordality",
+      "lean_fragment": "∀ v (p : G.Walk v v), p.IsCycle → 4 ≤ p.length →\n    ∃ i j : Fin p.length, i.val + 1 < j.val ∧\n      ¬ (i.val = 0 ∧ j.val + 1 = p.length) ∧ G.Adj (p.getVert i) (p.getVert j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does either of the following implications hold for every such triple?\n\n1. If $G$ is $r$-connected, then $G$ is chordal.\n2. If $G$ is chordal, then $G$ is $r$-connected.",
+      "id": "two-necessities",
+      "lean_fragment": "faalRConnected G r → faalChordal G) ∨\n  (∀ (r : ℕ) (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (B : Finset V),\n    1 ≤ r → G.CliqueFree (r + 3) → faalRealStable (faalCliqueEvaluation G B) →\n      faalChordal G → faalRConnected G r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4bfc14f2f4008d0766e0fe20dc14ec8a5b69e8f6",
+  "reading": {
+    "en": {
+      "contribution": "The target exposes both universal implications over marked finite graphs. The pinned TrureTuring result gives a counterexample to each implication with the empty mark.",
+      "credit": "Hossein Teimoori Faal posed the necessity question in §7, Open Problem 1, first sentence, p. 18 of arXiv:2602.24151v1 (27 February 2026). TrureTuring's FaalStability.result formally refutes the two implications.",
+      "motivation": "Theorem 4.8 presents connectivity and chordality as sufficient graph conditions in the clique-free setting. The original necessity question asks what graph structure real stability can force.",
+      "statement": "Consider all triples $(r,G,B)$ satisfying the assumptions below and for which $C_B(G;x,y)$ is real-stable. Does either of the following implications hold for every such triple?\n\n1. If $G$ is $r$-connected, then $G$ is chordal.\n2. If $G$ is chordal, then $G$ is $r$-connected.",
+      "title": "Are vertex connectivity or chordality necessary for real stability? (Faal’s Open Problem 1)"
+    },
+    "zh": {
+      "contribution": "形式化分别写出对有限标记图全称量化的两条蕴含。TrureTuring 的固定上游结果用两个空标记图分别否证两条蕴含。",
+      "credit": "Hossein Teimoori Faal 于 2026 年 2 月 27 日在 arXiv:2602.24151v1 第 7 节第 18 页开放问题 1 第一句提出必要性问题。TrureTuring 的 FaalStability.result 形式化否证两条蕴含。",
+      "motivation": "原文定理 4.8 给出团禁制语境下的连通性和弦性条件。必要性问题考察实稳定性能够推出哪些图结构性质。",
+      "statement": "考虑满足下列假设且 $C_B(G;x,y)$ 实稳定的所有三元组 $(r,G,B)$。下列两条蕴含中，是否至少有一条对每个这样的三元组都成立？\n\n1. 若 $G$ 是 $r$-连通的，则 $G$ 是弦图。\n2. 若 $G$ 是弦图，则 $G$ 是 $r$-连通的。",
+      "title": "顶点连通性或弦性是实稳定的必要条件吗？（Faal 开放问题 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-074437-1F54-FaalCliqueRealStabilityNecessity",
+  "review_scope": {
+    "boundary_cases": "The empty clique and mark are included. Zero vertices yield a constant polynomial. The standard connectivity convention excludes graphs with at most r vertices, while the two witnesses have four vertices for r = 2 and two vertices for r = 1.",
+    "correspondence": {
+      "conclusion": "Either connectivity implies chordality on every admitted triple, or chordality implies connectivity on every admitted triple.",
+      "correspondence": "The two forall expressions precede their local premises and sit on opposite sides of an outer disjunction. The empty-mark four-cycle with r = 2 and edgeless pair with r = 1 refute its respective branches.",
+      "definitions": "Definition 2.1 sums x raised to the clique size times y raised to the marked intersection size. Definition 2.4 tests the product of the upper half-planes. Definitions 4.2 and 4.3 supply the deletion test and induced-cycle characterization. The frozen manuscript uses the standard |V| > r convention.",
+      "hypotheses": "Each judgment is about a specified subset B of a finite simple graph, with r ≥ 1, exclusion of a clique of size r+3 and real stability at B. Each implication also assumes the companion graph condition.",
+      "reviewer": "site-review-FULGqdJWlvJe_HcPQrw1sP1O6YxX0YStUPCwsiTgdJI",
+      "scope": "The deposit makes explicit the per-mark reading and tests each necessity with the other condition retained. These two failures also refute the corresponding unconditioned necessities at a specified mark. The adjacent existence question concerns instability and is recorded separately.",
+      "source_statement": "Section 7 of arXiv:2602.24151v1, Open Problem 1, first sentence on printed and PDF p. 18, asks whether the r-connectivity and chordality conditions are also necessary."
+    },
+    "dependencies": "The target uses pinned Mathlib finite sets, SimpleGraph and complex arithmetic. The separate proof imports the pinned FaalStability.result and uses the imported FaalNonStable definitions from its dependency. Neither branch relies on the source's sufficiency theorem as an assumption.",
+    "domains": "The binders range over positive natural numbers, finite types, symmetric irreflexive simple graphs and vertex subsets represented by finite sets. Both evaluations take complex inputs.",
+    "nonvacuity": "Each antecedent has a concrete witness. Deleting at most one vertex from C4 leaves it connected and its unmarked polynomial is (1+2x)^2. The edgeless pair is chordal and its unmarked polynomial is 1+2x. Both satisfy clique exclusion.",
+    "preparer": "site-publication-4bfc14f2f4008d0766e0fe20dc14ec8a5b69e8f6",
+    "reviewer": "site-review-FULGqdJWlvJe_HcPQrw1sP1O6YxX0YStUPCwsiTgdJI",
+    "source_sha256": "ae7bc8986a06a810e3cb52b26ca11f00ff19cc35cbf06989ff253b86499455e3",
+    "target_digest": "d0e0df13dc33b4bca59ed50e9558343a7c58601422171f528607705a45ce51c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hossein Teimoori Faal"
+    ],
+    "locator": "Section 7, Open Problem 1, first sentence, printed and PDF page 18, arXiv:2602.24151v1.",
+    "path": "README.md",
+    "prior_credit": "Hossein Teimoori Faal posed the question in 2026. TrureTuring's FaalStability.result refutes both universal implications. With the empty mark, the four-cycle at r = 2 witnesses failure of chordality and the edgeless two-vertex graph at r = 1 witnesses failure of vertex connectivity.",
+    "revision": "4bfc14f2f4008d0766e0fe20dc14ec8a5b69e8f6",
+    "sha256": "ae7bc8986a06a810e3cb52b26ca11f00ff19cc35cbf06989ff253b86499455e3"
+  },
+  "source_digest": "ae7bc8986a06a810e3cb52b26ca11f00ff19cc35cbf06989ff253b86499455e3",
+  "sources": {
+    "README.md": {
+      "sha256": "ae7bc8986a06a810e3cb52b26ca11f00ff19cc35cbf06989ff253b86499455e3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Mathlib.Analysis.Complex.Basic\n\nopen scoped BigOperators Classical\n\n/-- The bivariate clique sum, including the term from the empty clique. -/\nnoncomputable def faalCliqueEvaluation {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (B : Finset V) (x y : ℂ) : ℂ :=\n  ∑ K ∈ (Finset.univ : Finset V).powerset.filter (fun (K : Finset V) => G.IsClique (K : Set V)),\n    x ^ K.card * y ^ (K ∩ B).card\n\n/-- The evaluation is nonzero somewhere and on the product of the upper half-planes. -/\ndef faalRealStable (f : ℂ → ℂ → ℂ) : Prop :=\n  (∃ x y, f x y ≠ 0) ∧ ∀ x y, 0 < x.im → 0 < y.im → f x y ≠ 0\n\n/-- Vertex connectivity with the usual requirement of more than `r` vertices. -/\ndef faalRConnected {V : Type} [Fintype V] (G : SimpleGraph V) (r : ℕ) : Prop :=\n  r < Fintype.card V ∧ ∀ S : Finset V, S.card < r →\n    (G.induce {v | v ∉ S}).Connected\n\n/-- Every cycle of length at least four has an edge between nonconsecutive vertices. -/\ndef faalChordal {V : Type} (G : SimpleGraph V) : Prop :=\n  ∀ v (p : G.Walk v v), p.IsCycle → 4 ≤ p.length →\n    ∃ i j : Fin p.length, i.val + 1 < j.val ∧\n      ¬ (i.val = 0 ∧ j.val + 1 = p.length) ∧ G.Adj (p.getVert i) (p.getVert j)\n\n/-- Faal, arXiv:2602.24151v1, §7 Open Problem 1, first sentence.\nAt least one of the two proposed necessities holds universally. -/\ndef wishpool_target_prop : Prop :=\n  (∀ (r : ℕ) (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (B : Finset V),\n    1 ≤ r → G.CliqueFree (r + 3) → faalRealStable (faalCliqueEvaluation G B) →\n      faalRConnected G r → faalChordal G) ∨\n  (∀ (r : ℕ) (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (B : Finset V),\n    1 ≤ r → G.CliqueFree (r + 3) → faalRealStable (faalCliqueEvaluation G B) →\n      faalChordal G → faalRConnected G r)\n",
+    "state": "preparing",
+    "target_digest": "d0e0df13dc33b4bca59ed50e9558343a7c58601422171f528607705a45ce51c8"
+  },
+  "target_id": "proposition"
+}
