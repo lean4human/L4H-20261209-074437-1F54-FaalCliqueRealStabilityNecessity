@@ -24,6 +24,30 @@
           "value": "这两条蕴含检验在禁止指定大小的团并保留一项图结构条件时，实稳定性能否推出另一项条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty clique and mark are included. Zero vertices yield a constant polynomial. The standard connectivity convention excludes graphs with at most r vertices, while the two witnesses have four vertices for r = 2 and two vertices for r = 1.",
+        "correspondence": {
+          "conclusion": "Either connectivity implies chordality on every admitted triple, or chordality implies connectivity on every admitted triple.",
+          "correspondence": "The two forall expressions precede their local premises and sit on opposite sides of an outer disjunction. The empty-mark four-cycle with r = 2 and edgeless pair with r = 1 refute its respective branches.",
+          "definitions": "Definition 2.1 sums x raised to the clique size times y raised to the marked intersection size. Definition 2.4 tests the product of the upper half-planes. Definitions 4.2 and 4.3 supply the deletion test and induced-cycle characterization. The frozen manuscript uses the standard |V| > r convention.",
+          "hypotheses": "Each judgment is about a specified subset B of a finite simple graph, with r ≥ 1, exclusion of a clique of size r+3 and real stability at B. Each implication also assumes the companion graph condition.",
+          "reviewer": "site-review-FULGqdJWlvJe_HcPQrw1sP1O6YxX0YStUPCwsiTgdJI",
+          "scope": "The deposit makes explicit the per-mark reading and tests each necessity with the other condition retained. These two failures also refute the corresponding unconditioned necessities at a specified mark. The adjacent existence question concerns instability and is recorded separately.",
+          "source_statement": "Section 7 of arXiv:2602.24151v1, Open Problem 1, first sentence on printed and PDF p. 18, asks whether the r-connectivity and chordality conditions are also necessary."
+        },
+        "dependencies": "The target uses pinned Mathlib finite sets, SimpleGraph and complex arithmetic. The separate proof imports the pinned FaalStability.result and uses the imported FaalNonStable definitions from its dependency. Neither branch relies on the source's sufficiency theorem as an assumption.",
+        "domains": "The binders range over positive natural numbers, finite types, symmetric irreflexive simple graphs and vertex subsets represented by finite sets. Both evaluations take complex inputs.",
+        "evidence": {
+          "audit_sha256": "ae8d881075aedf960ac5c0ff2798b907cdd2783252d6e784086dcf1c93a54e41",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6dd60ecc9cf0b751c1d6c40dbfebd2a6c4af060053076c63f68cdb0cf8d10e8f"
+        },
+        "nonvacuity": "Each antecedent has a concrete witness. Deleting at most one vertex from C4 leaves it connected and its unmarked polynomial is (1+2x)^2. The edgeless pair is chordal and its unmarked polynomial is 1+2x. Both satisfy clique exclusion.",
+        "preparer": "site-publication-4bfc14f2f4008d0766e0fe20dc14ec8a5b69e8f6",
+        "reviewer": "site-review-FULGqdJWlvJe_HcPQrw1sP1O6YxX0YStUPCwsiTgdJI",
+        "source_sha256": "ae7bc8986a06a810e3cb52b26ca11f00ff19cc35cbf06989ff253b86499455e3",
+        "target_digest": "d0e0df13dc33b4bca59ed50e9558343a7c58601422171f528607705a45ce51c8"
+      },
       "source": {
         "authors": [
           "Hossein Teimoori Faal"
@@ -34,7 +58,7 @@
         "revision": "4bfc14f2f4008d0766e0fe20dc14ec8a5b69e8f6",
         "sha256": "ae7bc8986a06a810e3cb52b26ca11f00ff19cc35cbf06989ff253b86499455e3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d0e0df13dc33b4bca59ed50e9558343a7c58601422171f528607705a45ce51c8"
     }
   }
